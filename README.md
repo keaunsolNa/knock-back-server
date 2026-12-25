@@ -8,6 +8,8 @@
 [![Elasticsearch](https://img.shields.io/badge/Elasticsearch-7.x-orange?logo=elasticsearch)](https://www.elastic.co/elasticsearch/)
 [![New Relic](https://img.shields.io/badge/Monitoring-New_Relic-1CE783?logo=newrelic&logoColor=white)](https://newrelic.com)
 
+> 📌 KNOCK 서비스는 종료되었으며, 코드는 공개해 두었습니다.
+
 ---
 
 ## 🔍 소개
@@ -91,7 +93,7 @@ OAuth2LoginStrategy (interface)
 
 ## 🛠️ 트러블슈팅
 
-### Heroku R14 (Memory quota exceeded) — `-Xmx512m` 환경에서의 메모리 안정화
+### Heroku R14 (Memory quota exceeded) — 512MB Dyno에서의 메모리 안정화
 
 **증상**: Heroku 무료 등급 Web Dyno(512MB) 환경에서 운영 중 주기적으로 R14 에러 발생, 응답 지연 → 강제 재시작 반복.
 
@@ -101,7 +103,7 @@ OAuth2LoginStrategy (interface)
 3. Elasticsearch 클라이언트 커넥션 풀이 과도하게 유지됨
 
 **해결**:
-1. **JVM 옵션 튜닝**: `-Xms512m -Xmx2g` (Heroku Dyno swap 영역 활용) + G1GC 명시
+1. **JVM 옵션 튜닝**: `-Xmx300m`으로 힙 상한 설정 (512MB 한도 초과 방지) + G1GC 명시
 2. **스케줄링 로직 분산**: 일괄 발송을 사용자 단위 청크로 나눠 메모리 피크 감소
 3. **리소스 재사용**: ES 클라이언트 싱글톤화, 불필요한 Bean 정리
 
@@ -146,7 +148,7 @@ Heroku에 설정된 값과 동일한 환경을 `.env` 또는 시스템 환경 �
 
 ---
 
-## ☁️ 배포 정보
+## ☁️ 배포 정보 (운영 당시)
 
 - **플랫폼**: Heroku Web Dyno
 - **스토리지**: Elasticsearch (Bonsai Addon)
